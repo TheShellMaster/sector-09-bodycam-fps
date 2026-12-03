@@ -47,11 +47,11 @@ func interact(player: Node) -> void:
 			_toggle_power()
 		"ammo":
 			_used = true
-			if player.get("_weapon") != null:
-				player._weapon.reserve_mags = mini(player._weapon.reserve_mags + 3, 7)
+			if player.get("_weapon") != null and player._weapon.has_method("resupply_all"):
+				player._weapon.resupply_all()
 			AudioManager.play_2d("weapon_reload", -7.0, 0.08)
-			GameManager.mag_status_displayed.emit("RESUPPLIED +3 SPARE MAGAZINES")
-			GameManager.log_event("AMMUNITION RESUPPLIED", "OK")
+			GameManager.mag_status_displayed.emit("MUNITIONS & GRENADES RECHARGÉES !")
+			GameManager.log_event("RAVITAILLEMENT COMPLET", "OK")
 			GameManager.interact_prompt_changed.emit("")
 
 

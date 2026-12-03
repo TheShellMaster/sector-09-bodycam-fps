@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://beyfwjqa1prsu"
+
+[deps]
+
+files=["res://research/aaa-game-studios-pipelines/sources.slug.translation", "res://research/aaa-game-studios-pipelines/sources.title.translation", "res://research/aaa-game-studios-pipelines/sources.url.translation", "res://research/aaa-game-studios-pipelines/sources.org.translation", "res://research/aaa-game-studios-pipelines/sources.date.translation", "res://research/aaa-game-studios-pipelines/sources.type.translation", "res://research/aaa-game-studios-pipelines/sources.credibility.translation", "res://research/aaa-game-studios-pipelines/sources.recency.translation", "res://research/aaa-game-studios-pipelines/sources.bias.translation", "res://research/aaa-game-studios-pipelines/sources.hypotheses.translation"]
+
+source_file="res://research/aaa-game-studios-pipelines/sources.csv"
+dest_files=["res://research/aaa-game-studios-pipelines/sources.slug.translation", "res://research/aaa-game-studios-pipelines/sources.title.translation", "res://research/aaa-game-studios-pipelines/sources.url.translation", "res://research/aaa-game-studios-pipelines/sources.org.translation", "res://research/aaa-game-studios-pipelines/sources.date.translation", "res://research/aaa-game-studios-pipelines/sources.type.translation", "res://research/aaa-game-studios-pipelines/sources.credibility.translation", "res://research/aaa-game-studios-pipelines/sources.recency.translation", "res://research/aaa-game-studios-pipelines/sources.bias.translation", "res://research/aaa-game-studios-pipelines/sources.hypotheses.translation"]
+
+[params]
+
+compress=true
+delimiter=0

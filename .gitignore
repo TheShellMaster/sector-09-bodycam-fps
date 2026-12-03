@@ -1,7 +1,6 @@
 # Godot 4 cache & temporary files
 .godot/
 *.translation
-*.import
 
 # Build artifacts (published via GitHub Releases!)
 dist/

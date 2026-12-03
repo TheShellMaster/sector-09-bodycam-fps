@@ -44,8 +44,16 @@ func _ready() -> void:
 	)
 
 	# ---- CONTROLES ----
-	_add_section(vb, "CONTRÔLES & CAMÉRA")
-	_add_slider_row(vb, "Sensibilité Souris", 0.4, 3.0, 0.05, GameManager.mouse_sensitivity / 0.0022, "%.2fx", func(v: float):
+	_add_section(vb, "CONTRÔLES & VISÉE AUTO (STYLE GTA)")
+	_add_toggle_row(vb, "Visée & Verrouillage Automatique (Style GTA)", GameManager.auto_aim_enabled, func(on: bool):
+		GameManager.auto_aim_enabled = on
+		GameManager.save_settings()
+	)
+	_add_toggle_row(vb, "Mode 100% Clavier (Sans Souris)", GameManager.keyboard_only_mode, func(on: bool):
+		GameManager.keyboard_only_mode = on
+		GameManager.save_settings()
+	)
+	_add_slider_row(vb, "Sensibilité Souris (si utilisée)", 0.4, 3.0, 0.05, GameManager.mouse_sensitivity / 0.0022, "%.2fx", func(v: float):
 		GameManager.mouse_sensitivity = v * 0.0022
 		GameManager.save_settings()
 	)

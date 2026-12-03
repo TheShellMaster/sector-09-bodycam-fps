@@ -13,8 +13,9 @@ var _lamp_light: OmniLight3D
 
 
 func _ready() -> void:
-	# Allow --bench flag to jump straight into gameplay benchmark
-	if OS.get_cmdline_args().has("--bench"):
+	# Allow --bench / --playtest flags to jump straight into automated playthrough
+	var args := OS.get_cmdline_args()
+	if args.has("--bench") or args.has("--playtest"):
 		get_tree().change_scene_to_file.call_deferred("res://scenes/main.tscn")
 		return
 
@@ -33,61 +34,88 @@ func _build_3d_backdrop() -> void:
 	var world_env := WorldEnvironment.new()
 	var env := Environment.new()
 	var sky := Sky.new()
-	var smat := ProceduralSkyMaterial.new()
-	smat.sky_top_color = Color(0.03, 0.05, 0.08)
-	smat.sky_horizon_color = Color(0.11, 0.15, 0.21)
-	smat.ground_bottom_color = Color(0.02, 0.03, 0.04)
-	smat.ground_horizon_color = Color(0.08, 0.10, 0.13)
-	sky.sky_material = smat
+	if ResourceLoader.exists("res://assets/sky_warzone.jpg"):
+		var pano := PanoramaSkyMaterial.new()
+		pano.panorama = load("res://assets/sky_warzone.jpg")
+		sky.sky_material = pano
+	else:
+		var smat := ProceduralSkyMaterial.new()
+		smat.sky_top_color = Color(0.22, 0.38, 0.62)
+		smat.sky_horizon_color = Color(0.82, 0.66, 0.48)
+		smat.ground_bottom_color = Color(0.16, 0.14, 0.12)
+		smat.ground_horizon_color = Color(0.54, 0.46, 0.36)
+		sky.sky_material = smat
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.28, 0.34, 0.42)
-	env.ambient_light_energy = 0.55
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.65
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
-	env.fog_density = 0.042
-	env.fog_light_color = Color(0.10, 0.14, 0.19)
+	env.fog_density = 0.010
+	env.fog_light_color = Color(0.76, 0.64, 0.48)
 	world_env.environment = env
 	add_child(world_env)
 
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-35, 32, 0)
-	sun.light_color = Color(0.65, 0.76, 0.95)
-	sun.light_energy = 0.65
+	sun.rotation_degrees = Vector3(-32, 36, 0)
+	sun.light_color = Color(1.0, 0.88, 0.72)
+	sun.light_energy = 1.75
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sun.directional_shadow_max_distance = 32.0
+	sun.shadow_bias = 0.08
 	add_child(sun)
 
-	# Wet asphalt floor
+	# Real Photogrammetry Wet Asphalt floor
 	var floor_mat := StandardMaterial3D.new()
-	if ResourceLoader.exists("res://assets/textures/asphalt_wet_albedo.png"):
-		floor_mat.albedo_texture = load("res://assets/textures/asphalt_wet_albedo.png")
+	var asp_a := "res://assets/real/textures/asphalt_albedo.jpg" if ResourceLoader.exists("res://assets/real/textures/asphalt_albedo.jpg") else "res://assets/textures/asphalt_wet_albedo.png"
+	var asp_n := "res://assets/real/textures/asphalt_normal.jpg" if ResourceLoader.exists("res://assets/real/textures/asphalt_normal.jpg") else "res://assets/textures/asphalt_wet_normal.png"
+	if ResourceLoader.exists(asp_a):
+		floor_mat.albedo_texture = load(asp_a)
+	if ResourceLoader.exists(asp_n):
 		floor_mat.normal_enabled = true
-		floor_mat.normal_texture = load("res://assets/textures/asphalt_wet_normal.png")
-		floor_mat.roughness_texture = load("res://assets/textures/asphalt_wet_roughness.png")
-		floor_mat.uv1_scale = Vector3(12, 12, 1)
-	floor_mat.roughness = 0.52
+		floor_mat.normal_texture = load(asp_n)
+	floor_mat.uv1_scale = Vector3(12, 12, 1)
+	floor_mat.roughness = 0.48
 	_add_mesh(Vector3(38, 0.2, 38), Vector3(0, -0.1, 0), floor_mat)
 
-	# Industrial concrete walls & containers silhouette
+	# Real Photogrammetry Concrete & Metal
 	var conc_mat := StandardMaterial3D.new()
-	if ResourceLoader.exists("res://assets/textures/concrete_wall_albedo.png"):
-		conc_mat.albedo_texture = load("res://assets/textures/concrete_wall_albedo.png")
+	var con_a := "res://assets/real/textures/concrete_albedo.jpg" if ResourceLoader.exists("res://assets/real/textures/concrete_albedo.jpg") else "res://assets/textures/concrete_wall_albedo.png"
+	var con_n := "res://assets/real/textures/concrete_normal.jpg" if ResourceLoader.exists("res://assets/real/textures/concrete_normal.jpg") else "res://assets/textures/concrete_wall_normal.png"
+	if ResourceLoader.exists(con_a):
+		conc_mat.albedo_texture = load(con_a)
+	if ResourceLoader.exists(con_n):
 		conc_mat.normal_enabled = true
-		conc_mat.normal_texture = load("res://assets/textures/concrete_wall_normal.png")
-		conc_mat.uv1_scale = Vector3(4, 2, 1)
+		conc_mat.normal_texture = load(con_n)
+	conc_mat.uv1_scale = Vector3(4, 2, 1)
 	var metal_mat := StandardMaterial3D.new()
-	if ResourceLoader.exists("res://assets/textures/rusty_metal_albedo.png"):
-		metal_mat.albedo_texture = load("res://assets/textures/rusty_metal_albedo.png")
-		metal_mat.normal_enabled = true
-		metal_mat.normal_texture = load("res://assets/textures/rusty_metal_normal.png")
-		metal_mat.metallic = 0.65
-		metal_mat.albedo_color = Color(0.45, 0.55, 0.68)
+	var met_a := "res://assets/real/textures/metal_albedo.jpg" if ResourceLoader.exists("res://assets/real/textures/metal_albedo.jpg") else "res://assets/textures/rusty_metal_albedo.png"
+	if ResourceLoader.exists(met_a):
+		metal_mat.albedo_texture = load(met_a)
+	metal_mat.metallic = 0.65
+	metal_mat.albedo_color = Color(0.55, 0.65, 0.78)
 
 	_add_mesh(Vector3(24, 6.5, 0.6), Vector3(0, 3.25, -10), conc_mat)
 	_add_mesh(Vector3(6.0, 2.8, 2.5), Vector3(-4.5, 1.4, -4.5), metal_mat, 16.0)
 	_add_mesh(Vector3(6.0, 2.8, 2.5), Vector3(5.2, 1.4, -5.8), metal_mat, -22.0)
-	_add_mesh(Vector3(2.8, 1.0, 0.6), Vector3(1.2, 0.5, -1.8), conc_mat, 12.0)
+
+	# Real Scanned 3D Props + Animated Allied Guard in Main Menu Diorama!
+	_try_place_menu_prop("concrete_road_barrier_02", Vector3(1.2, 0.0, -1.8), 14.0, Vector3.ONE)
+	_try_place_menu_prop("barrel_03", Vector3(-1.4, 0.0, -3.2), 0.0, Vector3(1.15, 1.15, 1.15))
+	_try_place_menu_prop("wooden_crate_01", Vector3(2.8, 0.0, -3.6), -18.0, Vector3(1.1, 1.1, 1.1))
+	if ResourceLoader.exists("res://assets/real/baked/soldier_ally.scn"):
+		var s_scn := load("res://assets/real/baked/soldier_ally.scn") as PackedScene
+		if s_scn:
+			var guard := s_scn.instantiate() as Node3D
+			if guard:
+				guard.position = Vector3(2.1, 0.0, -2.5)
+				guard.rotation_degrees.y = -28.0
+				add_child(guard)
+				var ap := guard.get_node_or_null("AnimationPlayer") as AnimationPlayer
+				if ap and ap.has_animation("s/idle"):
+					ap.play("s/idle")
 
 	# Warm streetlamp glow
 	_lamp_light = OmniLight3D.new()
@@ -140,6 +168,21 @@ func _add_mesh(sz: Vector3, pos: Vector3, mat: Material, rot_y: float = 0.0) -> 
 	add_child(mi)
 
 
+func _try_place_menu_prop(prop_id: String, pos: Vector3, rot_y: float, scl: Vector3) -> void:
+	var p := "res://assets/real/baked/%s.scn" % prop_id
+	if not ResourceLoader.exists(p):
+		return
+	var scn := load(p) as PackedScene
+	if not scn:
+		return
+	var inst := scn.instantiate() as Node3D
+	if inst:
+		inst.position = pos
+		inst.rotation_degrees.y = rot_y
+		inst.scale = scl
+		add_child(inst)
+
+
 func _process(delta: float) -> void:
 	if is_instance_valid(_cam_pivot):
 		_cam_pivot.rotation.y = sin(Time.get_ticks_msec() * 0.00022) * 0.32
@@ -167,22 +210,22 @@ func _build_ui() -> void:
 	_main_panel.add_child(vb)
 
 	var badge := Label.new()
-	badge.text = "● REC  //  AXON BODY 4  //  LINUX NATIVE"
+	badge.text = "● SECTOR 09 // BODYCAM  //  LINUX NATIVE  //  VISÉE AUTO GTA"
 	badge.add_theme_font_size_override("font_size", 12)
-	badge.add_theme_color_override("font_color", Color(0.95, 0.25, 0.22))
+	badge.add_theme_color_override("font_color", Color(1.0, 0.78, 0.22))
 	vb.add_child(badge)
 
 	var title := Label.new()
-	title.text = "SECTOR 09\nBODYCAM"
-	title.add_theme_font_size_override("font_size", 42)
-	title.add_theme_color_override("font_color", Color(0.95, 0.97, 1.0))
+	title.text = "SECTOR 09"
+	title.add_theme_font_size_override("font_size", 46)
+	title.add_theme_color_override("font_color", Color(0.98, 0.98, 1.0))
 	vb.add_child(title)
 
 	var sub := Label.new()
-	sub.text = "FPS Tactique Photoréaliste — 3 Opérations & IA Tactique"
+	sub.text = "Opération Dustfall — 100% jouable au clavier (sans souris) avec verrouillage cible auto, escouade alliée, grenades & 3 cartes."
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.add_theme_font_size_override("font_size", 14)
-	sub.add_theme_color_override("font_color", Color(0.68, 0.76, 0.82))
+	sub.add_theme_color_override("font_color", Color(0.74, 0.80, 0.86))
 	vb.add_child(sub)
 
 	vb.add_child(HSeparator.new())
@@ -235,9 +278,9 @@ func _build_ui() -> void:
 	lvb.add_child(ltitle)
 
 	var descs := [
-		"Pluie nocturne • Cour industrielle & entrepôt sur 2 étages • 5 Hostiles IA • Disjoncteur sabotable.",
-		"Brouillard dense • Labyrinthe de conteneurs & bureau nord • 7 Hostiles IA • Combat rapproché.",
-		"Complexe souterrain brutaliste • Néons d'urgence & couloirs serrés • 8 Hostiles IA • Haute intensité.",
+		"Avenue urbaine en plein jour • Escouade alliée (2v6) • Camion blindé, barils explosifs & QG Nord.",
+		"Zone de crash au crépuscule • Hélicoptère abattu en flammes • Combats de rue (2v7).",
+		"Assaut d'une base militaire fortifiée sous l'orage • Dépôts explosifs & défense lourde (2v8).",
 	]
 	for i in range(GameManager.LEVEL_NAMES.size()):
 		var card := PanelContainer.new()
@@ -293,7 +336,7 @@ func _build_ui() -> void:
 	ct.add_theme_font_size_override("font_size", 20)
 	cv.add_child(ct)
 	var cbody := Label.new()
-	cbody.text = "• ZQSD / WASD : Déplacement\n• Shift : Sprint tactique\n• Ctrl / C : S'accroupir\n• Espace : Sauter\n• A / E (ou Q / E) : Se pencher à gauche / droite\n• Clic Gauche / Clic Droit : Tirer / Viser (ADS)\n• R : Recharger   |   B : Vérifier chargeur   |   X : Semi / Auto\n• F : Lampe tactique   |   L : Laser PEQ-15   |   N : Vision Nocturne IR\n• E / V / Entrée : Interagir (Intel, Disjoncteur, Munitions)\n• T : Changer la météo   |   H : Aide HUD   |   ESC : Menu Pause"
+	cbody.text = "MODE 100% CLAVIER (SANS SOURIS — STYLE GTA SAN ANDREAS) :\n• ↑ / ↓ ou Z / S : Avancer / Reculer\n• ← / → ou Q / D : Tourner la caméra (ou esquive latérale si cible verrouillée)\n• A / E : Pas chassés gauche / droite\n• F ou Entrée (ou Clic Gauche) : Tirer (verrouillage automatique sur l'ennemi !)\n• Tab : Verrouiller / Changer de cible automatiquement\n• V (ou Clic Droit) : Zoom optique propre ×2\n• G : Lancer une grenade frag   |   1 / 2 : M4A1 / M9   |   R : Recharger\n• Shift : Sprint   |   Ctrl / C : Accroupir   |   Espace : Sauter\n• ESC : Menu Pause & Réglages (Mode Souris classique aussi disponible)"
 	cbody.add_theme_font_size_override("font_size", 14)
 	cbody.add_theme_color_override("font_color", Color(0.86, 0.90, 0.94))
 	cv.add_child(cbody)

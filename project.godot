@@ -7,7 +7,7 @@ config_version=5
 [application]
 
 config/name="SECTOR 09 // BODYCAM"
-config/description="FPS tactique photoréaliste en vue Bodycam natif Linux"
+config/description="Jeu de tir tactique natif Linux — Visée auto style GTA, 100% jouable au clavier, escouades IA et 3 opérations"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 boot_splash/bg_color=Color(0.0313726, 0.0392157, 0.0509804, 1)

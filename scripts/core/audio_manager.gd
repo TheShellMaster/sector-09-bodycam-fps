@@ -14,10 +14,19 @@ func _ready() -> void:
 	_setup_ambience_players()
 
 
+func _exit_tree() -> void:
+	# Stop looping ambience before shutdown so the AudioServer releases its playbacks (no leak at exit).
+	for p in [_rain_player, _wind_player, _heartbeat_player]:
+		if p:
+			p.stop()
+			p.stream = null
+
+
 func _preload_all_audio() -> void:
 	var files: Array[String] = [
 		"shot_outdoor.wav",
 		"shot_indoor.wav",
+		"real_pistol_shot.ogg",
 		"step_concrete_1.wav",
 		"step_concrete_2.wav",
 		"step_concrete_3.wav",

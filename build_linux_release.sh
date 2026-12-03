@@ -103,12 +103,12 @@ Aucun moteur (ni Godot) n'est requis pour jouer !
    ./uninstall.sh
 
 COMMANDES (AZERTY & QWERTY supportés automatiquement) :
-- ZQSD / WASD : Déplacer | Shift : Sprint | Ctrl / C : Accroupir
-- A / E : Se pencher | Clic Gauche : Tirer | Clic Droit : Viser (ADS)
-- R : Recharger | B : Vérifier chargeur | X : Semi / Auto
-- F : Lampe tactique | L : Laser PEQ-15 | N : Vision Nocturne IR
-- E / V : Interagir (Intel, Disjoncteur électrique, Munitions)
-- T : Changer météo / heure | G : Point central | H : Aide | ESC : Menu & Niveaux
+- Z/S ou Flèches : Avancer / Reculer | Q/D : Tourner | A/E : Pas chassés
+- F, Entrée ou Clic Gauche : Tirer (visée auto) | Tab : Verrouiller la cible
+- V ou Clic Droit : Zoom x2 | G : Grenade | 1/2 ou molette : M4A1 / M9
+- R : Recharger | X : Semi / Auto | B : Vérifier chargeur | L : Lampe tactique
+- E : Interagir | Shift : Sprint | Ctrl/C : Accroupir | Espace : Sauter
+- N : Vision nocturne | T : Météo | H : Aide | ESC : Menu & Opérations
 EOF
 
 echo "[4/4] Création de l'archive partageable..."

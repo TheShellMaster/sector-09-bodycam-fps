@@ -174,6 +174,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_weapon.start_reload()
 	elif event.is_action_pressed("fire_mode"):
 		_weapon.toggle_fire_mode()
+	elif event.is_action_pressed("flashlight"):
+		_weapon.toggle_flashlight()
+	elif event.is_action_pressed("mag_check"):
+		_weapon.check_magazine()
 	elif event.is_action_pressed("nvg_toggle"):
 		GameManager.nvg_enabled = not GameManager.nvg_enabled
 		AudioManager.play_2d("bodycam_beep", -8.0, 0.04)
@@ -195,6 +199,8 @@ func _physics_process(delta: float) -> void:
 	var fwd_input: float = Input.get_axis("move_forward", "move_backward") # -1 forward, +1 backward
 	var turn_or_strafe: float = Input.get_axis("move_left", "move_right")  # -1 left, +1 right
 	var strafe_extra: float = Input.get_axis("lean_left", "lean_right")    # Q/E or A/E explicit strafe!
+	if _current_interactable != null and strafe_extra > 0.0:
+		strafe_extra = 0.0 # [E] interacts near an object instead of also strafing right
 
 	# Dedicated conflict-free Fire detection: ONLY [F], [Enter], or [Left Click] (NEVER collides with V Zoom or E Interact!)
 	var kb_fire_held: bool = Input.is_physical_key_pressed(KEY_F) or Input.is_key_pressed(KEY_ENTER) or Input.is_action_pressed("fire")

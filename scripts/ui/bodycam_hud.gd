@@ -387,7 +387,7 @@ func _build_hud() -> void:
 	add_child(_help_bar)
 
 	var hbar_lbl := Label.new()
-	hbar_lbl.text = "[↑↓←→ / ZQSD] Bouger & Tourner   •   [F / ClicG] Tirer (Visée Auto)   •   [Tab] Cible   •   [V / ClicD] Zoom ×2   •   [G] Grenade   •   [R] Recharger   •   [1/2] Arme   •   [H] Aide   •   [ESC] Menu"
+	hbar_lbl.text = "[↑↓←→ / ZQSD] Bouger & Tourner   •   [F / ClicG] Tirer (Visée Auto)   •   [Tab] Cible   •   [V / ClicD] Zoom ×2   •   [G] Grenade   •   [R] Recharger   •   [L] Lampe   •   [1/2] Arme   •   [H] Aide   •   [ESC] Menu"
 	hbar_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hbar_lbl.add_theme_font_size_override("font_size", 12)
 	hbar_lbl.add_theme_color_override("font_color", Color(0.88, 0.93, 0.96))

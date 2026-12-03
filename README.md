@@ -4,6 +4,8 @@
 ![Linux x86_64](https://img.shields.io/badge/Linux-x86__64_OpenGL-FCC624?logo=linux&logoColor=black)
 ![License MIT](https://img.shields.io/badge/License-MIT-green)
 
+![SECTOR 09 // BODYCAM — verrouillage de cible et coéquipier allié](docs/screenshot.png)
+
 FPS tactique en vue **Bodycam**, développé avec **Godot 4.4** (rendu *GL Compatibility* / OpenGL, optimisé pour les GPU modestes comme l'Intel HD 4000) pour **Linux**, et distribué en **binaire autonome installable sans Godot**. Il se joue entièrement au clavier, avec verrouillage automatique de cible, une escouade alliée, des grenades et 3 opérations.
 
 > **English:** *SECTOR 09 // BODYCAM* is a free and open-source tactical first-person shooter (FPS) with a bodycam camera, made with the Godot 4 engine in GDScript for Linux. Features: 3 missions, allied and enemy soldier AI, ballistics, frag grenades, explosive barrels, dynamic weather and a standalone Linux build. MIT licensed.
@@ -44,7 +46,8 @@ FPS tactique en vue **Bodycam**, développé avec **Godot 4.4** (rendu *GL Compa
 | `V` ou `Clic Droit` | Zoom optique ×2 |
 | `G` | Lancer une grenade |
 | `1` / `2` ou molette | M4A1 / M9 |
-| `R` / `X` | Recharger / Semi-Auto |
+| `R` / `X` / `B` | Recharger / Semi-Auto / Vérifier le chargeur |
+| `L` | Lampe tactique |
 | `E` | Interagir (objectif, munitions) |
 | `Shift` / `Ctrl` ou `C` / `Espace` | Sprint / Accroupir / Sauter |
 | `N` / `T` / `H` | Vision nocturne / Météo / Aide à l'écran |

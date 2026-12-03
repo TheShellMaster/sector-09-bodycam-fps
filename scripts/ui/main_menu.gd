@@ -336,7 +336,7 @@ func _build_ui() -> void:
 	ct.add_theme_font_size_override("font_size", 20)
 	cv.add_child(ct)
 	var cbody := Label.new()
-	cbody.text = "MODE 100% CLAVIER (SANS SOURIS — STYLE GTA SAN ANDREAS) :\n• ↑ / ↓ ou Z / S : Avancer / Reculer\n• ← / → ou Q / D : Tourner la caméra (ou esquive latérale si cible verrouillée)\n• A / E : Pas chassés gauche / droite\n• F ou Entrée (ou Clic Gauche) : Tirer (verrouillage automatique sur l'ennemi !)\n• Tab : Verrouiller / Changer de cible automatiquement\n• V (ou Clic Droit) : Zoom optique propre ×2\n• G : Lancer une grenade frag   |   1 / 2 : M4A1 / M9   |   R : Recharger\n• Shift : Sprint   |   Ctrl / C : Accroupir   |   Espace : Sauter\n• ESC : Menu Pause & Réglages (Mode Souris classique aussi disponible)"
+	cbody.text = "MODE 100% CLAVIER (SANS SOURIS — STYLE GTA SAN ANDREAS) :\n• ↑ / ↓ ou Z / S : Avancer / Reculer\n• ← / → ou Q / D : Tourner la caméra (ou esquive latérale si cible verrouillée)\n• A / E : Pas chassés gauche / droite\n• F ou Entrée (ou Clic Gauche) : Tirer (verrouillage automatique sur l'ennemi !)\n• Tab : Verrouiller / Changer de cible automatiquement\n• V (ou Clic Droit) : Zoom optique propre ×2\n• G : Lancer une grenade frag   |   1 / 2 : M4A1 / M9   |   R : Recharger\n• L : Lampe tactique   |   B : Vérifier le chargeur   |   N : Vision nocturne\n• Shift : Sprint   |   Ctrl / C : Accroupir   |   Espace : Sauter\n• ESC : Menu Pause & Réglages (Mode Souris classique aussi disponible)"
 	cbody.add_theme_font_size_override("font_size", 14)
 	cbody.add_theme_color_override("font_color", Color(0.86, 0.90, 0.94))
 	cv.add_child(cbody)

@@ -2,7 +2,7 @@ extends SceneTree
 ## Studio Asset Baker:
 ## Strips hidden naked-body geometry (15,957 unseen tris under clothes!) and unseen Eyes (1,520 tris)
 ## from NPC_soldier.fbx — keeping ONLY visible head/face vertices of Body + Helmet/Jacket/Trousers/Boots!
-## Cuts skinned triangles by >65% (25,139 -> ~8,000 tris) for 3x faster FPS on Intel HD 4000!
+## Baked soldier: ~23,400 skinned tris (measured by this script's BAKED output).
 
 func _init() -> void:
 	DirAccess.make_dir_recursive_absolute("res://assets/real/baked")
